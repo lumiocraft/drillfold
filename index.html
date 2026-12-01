@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumio flash - spaced repetition flashcards</title>
+<meta name="description" content="Flashcards with real spaced repetition, in your browser. No account, works offline, your decks stay on your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314b8a6'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23042f2b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <span class="wordmark">lumio <b>flash</b></span>
+    <span class="tagline">spaced repetition, no account</span>
+  </div>
+  <div class="topbar-actions">
+    <span class="chip" id="streakChip" title="Days in a row with at least one answer">0 day streak</span>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch between dark and light theme" title="Theme">◐</button>
+    <button class="ghost-btn" id="backupBtn">Backup</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- Decks -->
+  <section id="viewDecks" class="view" aria-label="Decks">
+    <div class="view-head">
+      <h1>Your decks</h1>
+      <form id="newDeckForm" class="inline-form">
+        <label class="sr-only" for="newDeckName">Deck name</label>
+        <input id="newDeckName" type="text" placeholder="New deck name" maxlength="60" autocomplete="off">
+        <button class="primary-btn" type="submit">Create</button>
+      </form>
+    </div>
+    <div id="deckGrid" class="deck-grid"></div>
+    <div id="deckEmpty" class="empty" hidden>
+      <p>No decks yet. Create one above, import an Anki "Notes in Plain Text" file, or start with the sample deck.</p>
+      <button class="primary-btn" id="sampleBtn">Add the sample deck (30 cards)</button>
+    </div>
+    <p class="foot-note">Everything is saved in this browser only. Use Backup to keep a copy you can move to another device.</p>
+  </section>
+
+  <!-- Study -->
+  <section id="viewStudy" class="view" aria-label="Study" hidden>
+    <div class="study-head">
+      <button class="ghost-btn" id="quitStudy">← Decks</button>
+      <div class="study-meta">
+        <span id="studyDeckName" class="study-deck"></span>
+        <span id="studyProgress" class="study-progress"></span>
+      </div>
+      <button class="ghost-btn" id="undoBtn" title="Undo the last answer (u)">Undo</button>
+    </div>
+
+    <div class="card-stage">
+      <article class="card" id="card" aria-live="polite">
+        <p class="card-side" id="cardSide">Front</p>
+        <div class="card-front" id="cardFront"></div>
+        <div class="card-divider" id="cardDivider" hidden></div>
+        <div class="card-back" id="cardBack" hidden></div>
+        <p class="card-tags" id="cardTags"></p>
+      </article>
+    </div>
+
+    <div class="answer-zone">
+      <button class="primary-btn wide" id="showBtn">Show answer <kbd>space</kbd></button>
+      <div class="grades" id="grades" hidden>
+        <button class="grade again" data-grade="again"><span>Again</span><small id="pvAgain"></small><kbd>1</kbd></button>
+        <button class="grade hard" data-grade="hard"><span>Hard</span><small id="pvHard"></small><kbd>2</kbd></button>
+        <button class="grade good" data-grade="good"><span>Good</span><small id="pvGood"></small><kbd>3</kbd></button>
+        <button class="grade easy" data-grade="easy"><span>Easy</span><small id="pvEasy"></small><kbd>4</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Session summary -->
+  <section id="viewDone" class="view" aria-label="Session finished" hidden>
+    <div class="done-card">
+      <h2>Session finished</h2>
+      <p id="doneSummary" class="done-summary"></p>
+      <div class="done-actions">
+        <button class="primary-btn" id="doneBack">Back to decks</button>
+        <button class="ghost-btn" id="doneCram">Cram this deck instead</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section id="viewStats" class="view" aria-label="Statistics" hidden>
+    <div class="view-head"><h1>Progress</h1><button class="ghost-btn" id="statsBack">← Decks</button></div>
+    <div class="stat-grid">
+      <div class="stat"><span class="stat-label">Reviews today</span><strong id="statToday">0</strong></div>
+      <div class="stat"><span class="stat-label">Streak</span><strong id="statStreak">0 days</strong></div>
+      <div class="stat"><span class="stat-label">Good or easy</span><strong id="statRetention">-</strong></div>
+      <div class="stat"><span class="stat-label">Due next 24h</span><strong id="statNext">0</strong></div>
+    </div>
+    <h2 class="section-title">Last 7 days</h2>
+    <div class="chart" id="chart" role="img" aria-label="Answers per day for the last seven days"></div>
+    <h2 class="section-title">Per deck</h2>
+    <table class="deck-table">
+      <thead><tr><th>Deck</th><th>Cards</th><th>Due now</th><th>New</th><th>Lapses</th></tr></thead>
+      <tbody id="deckTableBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="footer">
+  <button class="link-btn" id="statsBtn">Progress</button>
+  <span class="dot">·</span>
+  <span id="cardCountFoot">0 cards</span>
+  <span class="dot">·</span>
+  <span>Saved on this device only</span>
+</footer>
+
+<!-- Import dialog -->
+<dialog id="importDialog" class="dialog">
+  <form method="dialog" class="dialog-body">
+    <h2 id="importTitle">Import cards</h2>
+    <p class="hint">Two or three columns: front, back, tags. Tab, comma or semicolon separated. Paste from Excel, a CSV file, or Anki's <em>Notes in Plain Text</em> export.</p>
+    <div class="row">
+      <input type="file" id="importFile" accept=".txt,.csv,.tsv,text/plain,text/csv">
+      <button class="ghost-btn" type="button" id="importPasteSample">Paste example</button>
+    </div>
+    <label class="sr-only" for="importText">Cards text</label>
+    <textarea id="importText" rows="7" placeholder="Front&#9;Back&#9;Tags&#10;Ohm law&#9;V = I x R&#9;circuits"></textarea>
+    <div id="importPreview" class="preview" aria-live="polite"></div>
+    <menu class="dialog-actions">
+      <button class="ghost-btn" value="cancel">Cancel</button>
+      <button class="primary-btn" value="add" id="importAdd" disabled>Add cards</button>
+    </menu>
+  </form>
+</dialog>
+
+<!-- Backup dialog -->
+<dialog id="backupDialog" class="dialog">
+  <form method="dialog" class="dialog-body">
+    <h2>Backup and restore</h2>
+    <p class="hint">A backup file holds every deck, card and answer history. Restoring replaces what is in this browser.</p>
+    <div class="row wrap">
+      <button class="primary-btn" type="button" id="exportJson">Download backup (.json)</button>
+      <label class="ghost-btn file-label">Restore from file<input type="file" id="restoreFile" accept="application/json,.json" hidden></label>
+    </div>
+    <p id="backupStatus" class="preview"></p>
+    <menu class="dialog-actions"><button class="ghost-btn" value="close">Close</button></menu>
+  </form>
+</dialog>
+
+<!-- Rename dialog -->
+<dialog id="renameDialog" class="dialog">
+  <form method="dialog" class="dialog-body">
+    <h2>Rename deck</h2>
+    <label class="sr-only" for="renameInput">Deck name</label>
+    <input type="text" id="renameInput" maxlength="60">
+    <menu class="dialog-actions">
+      <button class="ghost-btn" value="cancel">Cancel</button>
+      <button class="primary-btn" value="save">Save</button>
+    </menu>
+  </form>
+</dialog>
+
+<!-- Confirm dialog -->
+<dialog id="confirmDialog" class="dialog">
+  <form method="dialog" class="dialog-body">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p id="confirmText" class="hint"></p>
+    <menu class="dialog-actions">
+      <button class="ghost-btn" value="cancel">Cancel</button>
+      <button class="danger-btn" value="yes" id="confirmYes">Delete</button>
+    </menu>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

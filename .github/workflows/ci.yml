@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests
+        run: npm test
+      - name: App code makes no network calls
+        run: |
+          if grep -nE '\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon)\s*\(' app.js src/*.js; then
+            echo "Network call found in app code. This app must stay offline." >&2
+            exit 1
+          fi
+          echo "No network calls in app.js or src/."
+      - name: Every asset the page loads exists
+        run: |
+          for f in index.html style.css app.js sw.js src/scheduler.js src/importer.js src/stats.js; do
+            test -f "$f" || { echo "missing $f" >&2; exit 1; }
+          done
+          echo "All shell files present."
