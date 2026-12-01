@@ -29,6 +29,10 @@ On a phone:
 
 <img src="docs/mobile.png" alt="Study screen on a 390px wide phone" width="300">
 
+## Colours
+
+Warm charcoal with one orange accent, solid fills only, no gradients. Orange for momentum: it marks the review buttons and the streak, while the four grade buttons keep their own meaning (red again, amber hard, green good, lime easy).
+
 ## Try it
 
 Open `index.html` in a browser. That is the whole install. Any static file server works too:

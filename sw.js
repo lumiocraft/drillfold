@@ -1,5 +1,5 @@
 // Offline cache for the app shell. Bump CACHE when the files change.
-const CACHE = 'lumio-flash-v1';
+const CACHE = 'lumio-flash-v2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'src/scheduler.js', 'src/importer.js', 'src/stats.js'];
 
 self.addEventListener('install', (event) => {
