@@ -98,3 +98,7 @@ npm test
 ## License
 
 MIT. No code copied from Anki or any other flashcard app; the scheduler is an original implementation of the published SM-2 idea.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
