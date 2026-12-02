@@ -1,4 +1,4 @@
-# lumio flash
+# lumio drillfold
 
 Flashcards with real spaced repetition, in a browser tab. No account, no install, no server: your decks live in your own browser and the app works offline after the first load.
 
@@ -72,7 +72,7 @@ Every answer button shows what it will do before you press it (`Again 1m`, `Good
 
 ## Your data
 
-- Cards, decks and answer history are stored in `localStorage` under `lumio-flash-v1`, in this browser, on this device.
+- Cards, decks and answer history are stored in `localStorage` under `drillfold-v1`, in this browser, on this device.
 - The app makes no network requests. `app.js` and `src/` contain no `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource` or `sendBeacon`, and CI fails if one appears. `sw.js` is a service worker that caches this app's own files so it opens offline; it does not talk to anything else.
 - No analytics, no fonts or scripts from a CDN, no accounts.
 - Clearing site data for the page deletes your decks. Download a backup first if that matters.

@@ -1,11 +1,12 @@
-// lumio flash - browser flashcards with spaced repetition.
+// lumio drillfold - browser flashcards with spaced repetition.
 // All state lives in this browser (localStorage). No network calls, no accounts.
 
 import { newCard, review, buildQueue, deckCounts, previewIntervals, isDue } from './src/scheduler.js';
 import { parseDeck, exportDeck } from './src/importer.js';
 import { reviewsToday, streak, retention, lastDays, dueNext24h } from './src/stats.js';
 
-const STORE_KEY = 'lumio-flash-v1';
+const STORE_KEY = 'drillfold-v1';
+const LEGACY_STORE_KEY = 'lumio-flash-v1';
 const MAX_REQUEUE = 2;
 
 const SAMPLE_DECK = {
@@ -61,7 +62,7 @@ function emptyDb() {
 
 function loadDb() {
   try {
-    const raw = localStorage.getItem(STORE_KEY);
+    const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(LEGACY_STORE_KEY);
     if (!raw) return emptyDb();
     const parsed = JSON.parse(raw);
     if (!parsed || !Array.isArray(parsed.decks) || !Array.isArray(parsed.cards)) return emptyDb();
@@ -482,7 +483,7 @@ function applyDelete() {
 
 function exportBackup() {
   const stamp = new Date().toISOString().slice(0, 10);
-  download(`lumio-flash-backup-${stamp}.json`, JSON.stringify(db, null, 2), 'application/json');
+  download(`drillfold-backup-${stamp}.json`, JSON.stringify(db, null, 2), 'application/json');
   el('backupStatus').textContent = `Saved ${db.cards.length} cards from ${db.decks.length} decks.`;
 }
 

@@ -6,6 +6,9 @@
   --text: #f3ece2;
   --muted: #a99a88;
   --accent: #ea580c;
+  --accent-hover: #d5510d;
+  --accent-disabled: #763310;
+  --dot: #655b51;
   --accent-ink: #1c0d02;
   --again: #f87171;
   --hard: #fbbf24;
@@ -25,6 +28,9 @@
   --text: #1a1611;
   --muted: #6b5e4e;
   --accent: #c2410c;
+  --accent-hover: #c75323;
+  --accent-disabled: #e0a58a;
+  --dot: #b5aea6;
   --accent-ink: #ffffff;
   --shadow: none;
 }
@@ -76,8 +82,8 @@ textarea { width: 100%; resize: vertical; font-family: ui-monospace, SFMono-Regu
 button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid transparent; transition: transform .08s ease, background .15s ease, border-color .15s ease; }
 button:active { transform: translateY(1px); }
 .primary-btn { background: var(--accent); color: var(--accent-ink); padding: 9px 16px; font-weight: 600; }
-.primary-btn:hover { opacity: .9; }
-.primary-btn:disabled { opacity: .45; cursor: not-allowed; }
+.primary-btn:hover { background: var(--accent-hover); }
+.primary-btn:disabled { background: var(--accent-disabled); cursor: not-allowed; }
 .ghost-btn { background: transparent; color: var(--text); border-color: var(--line); padding: 8px 13px; }
 .ghost-btn:hover { background: var(--panel-2); }
 .danger-btn { background: #b91c1c; color: #fff; padding: 9px 16px; font-weight: 600; }
@@ -153,7 +159,7 @@ kbd {
 .deck-table tr:last-child td { border-bottom: none; }
 
 .dialog { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 18px; padding: 0; width: min(560px, calc(100vw - 24px)); }
-.dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.dialog::backdrop { background: #0d0c0b; }
 .dialog-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .hint { color: var(--muted); font-size: 13.5px; margin: 0; }
 .row { display: flex; gap: 8px; align-items: center; }
@@ -166,7 +172,7 @@ kbd {
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin: 4px 0 0; padding: 0; }
 
 .footer { display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--muted); font-size: 12.5px; padding: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
-.dot { opacity: .5; }
+.dot { color: var(--dot); }
 
 @media (max-width: 560px) {
   .tagline { display: none; }
