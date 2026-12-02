@@ -1,4 +1,4 @@
-# lumio drillfold
+# drillfold
 
 Flashcards with real spaced repetition, in a browser tab. No account, no install, no server: your decks live in your own browser and the app works offline after the first load.
 

@@ -1,4 +1,4 @@
-// lumio drillfold - browser flashcards with spaced repetition.
+// drillfold - browser flashcards with spaced repetition.
 // All state lives in this browser (localStorage). No network calls, no accounts.
 
 import { newCard, review, buildQueue, deckCounts, previewIntervals, isDue } from './src/scheduler.js';
@@ -492,7 +492,7 @@ async function restoreBackup(file) {
     const text = await file.text();
     const parsed = JSON.parse(text);
     if (!parsed || !Array.isArray(parsed.decks) || !Array.isArray(parsed.cards)) {
-      el('backupStatus').textContent = 'That file is not a lumio flash backup.';
+      el('backupStatus').textContent = 'That file is not a drillfold backup.';
       return;
     }
     const ok = window.confirm(`Replace the ${db.cards.length} cards in this browser with ${parsed.cards.length} from the file?`);
