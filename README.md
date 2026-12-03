@@ -6,6 +6,14 @@ Flashcards with real spaced repetition, in a browser tab. No account, no install
 
 Most flashcard apps are either heavy desktop programs you have to install and sync, or web apps that want an account before you can study. This one is a static page: open it, add cards, study. Close the tab and everything is still there next time.
 
+## Start here
+
+1. Download `drillfold.zip` from the [latest release](https://github.com/lumiocraft/drillfold/releases/latest) and unzip it.
+
+2. Open `index.html` in a browser, or serve the folder with `python3 -m http.server` if you want to import your own cards.
+
+3. Pick a deck and start. Nothing is uploaded; cards you import stay in the browser.
+
 ## What it does
 
 - **Real spaced repetition.** An SM-2 style scheduler with learning steps, ease factors, lapses and relearning, not a fixed "see it again tomorrow" loop.
