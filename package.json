@@ -1,6 +1,6 @@
 {
   "name": "drillfold",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "description": "Browser flashcard app with real spaced repetition, offline and account-free",
